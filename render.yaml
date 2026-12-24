@@ -1,0 +1,15 @@
+# Render Blueprint — deploys the whole game (frontend + Socket.IO server) as one
+# Docker web service. Rooms live in server memory, so always keep ONE instance.
+# Free plan sleeps after 15 minutes without traffic (first visitor waits for a
+# cold start). Use plan: starter for an always-on server.
+# Never set E2E_TEST_HOOKS=true on a public service.
+services:
+  - type: web
+    name: crown-draft
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
